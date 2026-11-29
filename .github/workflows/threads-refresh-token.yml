@@ -11,6 +11,7 @@ on:
 
 jobs:
   refresh:
+    if: ${{ false }}  # 2026-11-29 代表「ぎふあいちのアカウントを停止します」。戻すときはこの行を消し、上の「停止前の条件」を戻す
     runs-on: ubuntu-latest
     env:
       PYTHONPATH: src

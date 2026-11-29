@@ -38,6 +38,7 @@ jobs:
   # 手で回したとき（workflow_dispatch）は曜日にかかわらず集める。
   # 起動そのものは毎日あるので、状態まとめの「今日走ったか」は毎日の見張りに使える。
   day:
+    if: ${{ false }}  # 2026-11-29 代表「ぎふあいちのアカウントを停止します」。戻すときはこの行を消し、上の「停止前の条件」を戻す
     runs-on: ubuntu-latest
     outputs:
       run: ${{ steps.day.outputs.run }}
@@ -65,8 +66,9 @@ jobs:
           fi
 
   collect:
+    if: ${{ false }}  # 2026-11-29 代表「ぎふあいちのアカウントを停止します」。戻すときはこの行を消し、上の「停止前の条件」を戻す
     needs: day
-    if: needs.day.outputs.run == 'true'
+    # 停止前の条件: if: needs.day.outputs.run == 'true'
     runs-on: ubuntu-latest
     env:
       DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
